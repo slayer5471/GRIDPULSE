@@ -1,278 +1,158 @@
-# GRIDPULSE — Smart Grid Monitoring and Energy Management
+# GRIDPULSE — Smart Grid Monitoring and Energy Management Prototype
 
-## Overview
+GRIDPULSE explores a software platform for combining electrical-network simulation, transformer and battery monitoring, energy analytics and an engineering dashboard. It is an interdisciplinary project connecting electrical engineering, software development and energy systems.
 
-GRIDPULSE is a proposed smart grid monitoring and energy management platform that explores how electrical circuit simulation, transformer monitoring, battery energy storage, and real-time visualization can work together.
+> **Project status:** The project describes a concept and prototype direction, not a validated power-grid digital twin or a production control system.
+>
+> **Repository publication note (checked November 28, 2026):** The default branch currently exposes `README.md` and `gridpulse_final.zip`; the source tree is not directly browsable at the repository root. The archive must be extracted and its contents checked before reviewers can reproduce the application.
 
-The project is designed around an interactive electrical circuit editor, an engineering control center, and a FastAPI backend that connects the simulation with the monitoring interface. It also includes Solarex, a solar energy estimation platform, and a GRIDPULSE AI assistant for exploring system information.
+## Project concept
 
-**Project Status:** Concept demonstration and prototype representing our team's proposed plan and intended development direction.
+GRIDPULSE is organized around three cooperating parts:
 
-This repository is intended to communicate our idea, system architecture, planned features, and technical approach. The presence of an interface or simulation feature does not necessarily mean that the corresponding functionality has been validated against real electrical equipment or deployed in a real power grid.
+1. **Electrical Circuit Editor:** A workspace for configuring electrical components and constructing a network model.
+2. **Engineering Control Center:** A dashboard for visualizing available simulation telemetry, transformer indicators, battery information, events and energy analytics.
+3. **Backend:** A FastAPI service intended to exchange simulation state and telemetry between the two interfaces.
 
-## Problem Statement
+The architecture is designed to support a two-computer demonstration, with the simulation/editor on one machine and the monitoring dashboard on another.
 
-Electrical distribution networks require effective monitoring of transformer loading, energy consumption, renewable generation, and storage conditions. Limited visibility into these parameters can make it difficult to understand changing operating conditions and identify opportunities for better energy utilization.
-
-GRIDPULSE proposes a software-based platform for visualizing electrical network behavior, exploring operating scenarios, monitoring system indicators, and investigating how battery energy storage could support energy management.
-
-## Proposed Solution
-
-GRIDPULSE combines three main components:
-
-1. **Laptop A — Electrical Circuit Editor:** An interactive workspace for constructing electrical networks, configuring components, and exploring simulated power-flow conditions.
-2. **Laptop B — Engineering Control Center:** A monitoring and analytics interface for viewing transformer status, battery information, alarms, energy flow, and engineering studies.
-3. **FastAPI Backend:** A communication layer designed to exchange simulation telemetry, system state, and control commands between the applications.
-
-The architecture separates the electrical simulation environment from the monitoring and control interface, making it possible to explore a two-computer deployment.
-
-## Key Features
+## Proposed capabilities
 
 ### Electrical Circuit Editor
-- Interactive electrical circuit canvas.
-- Electrical component configuration and network editing.
-- Circuit topology validation.
-- Power-flow visualization and power balance analysis.
-- Scenario-based experimentation.
-- What-If analysis and contingency studies.
-- Anomaly detection and energy provenance exploration.
+- Add and configure electrical components.
+- Edit circuit topology.
+- Validate supported network structures.
+- Run the simulation methods that are actually implemented in the extracted source.
+- Visualize power-flow or power-balance results where supported.
 
 ### Engineering Control Center
-- Transformer loading and health indicators.
-- Grid import and export monitoring.
-- Battery Energy Storage System (BESS) monitoring.
-- Power Conversion System (PCS) and PWM-related indicators.
-- Electrical network and asset visualization.
-- Alarms, events, and historical information.
-- Energy analytics, forecasting views, and reports.
-- Engineering studies and incident replay interfaces.
+- Display transformer and network indicators.
+- View available energy-flow and battery information.
+- Review alarms and events.
+- Explore charts, historical views and engineering scenarios.
 
 ### Solarex
-Solarex is the solar energy estimation component of the project. It is intended to help users explore potential solar installations using information such as location, electricity consumption, and available rooftop area.
-
-Proposed outputs include solar panel requirements, estimated installation costs, potential savings, payback period, and environmental benefits. Actual estimates depend on the available inputs, assumptions, and data sources.
+A solar-planning component is intended to estimate rooftop PV requirements, costs and potential savings. See the [separate SOLAREX repository](https://github.com/slayer5471/SOLAREX) for its browser-based calculator.
 
 ### GRIDPULSE AI
-The project includes an AI assistant interface intended to support interaction with system information, monitoring data, and engineering insights. Its capabilities depend on the implemented backend integrations and available data.
+The project includes an AI assistant concept for querying system information. Its actual functionality depends on the model, API integration and data grounding present in the extracted source. A chat interface alone is not evidence of a validated engineering assistant.
 
-## System Architecture
+## Repository contents and extraction
+
+The GitHub repository currently contains:
 
 ```text
-┌─────────────────────────────┐
-│ Laptop A                    │
-│ Electrical Circuit Editor   │
-│ Circuit and Simulation      │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│ FastAPI Backend             │
-│ Telemetry and System State  │
-│ REST API and WebSocket      │
-│ Control Command Routing     │
-└──────────────┬──────────────┘
-               │
-               ▼
-┌─────────────────────────────┐
-│ Laptop B                    │
-│ Engineering Control Center  │
-│ Monitoring and Analytics    │
-│ Solarex and AI Interface    │
-└─────────────────────────────┘
+GRIDPULSE/
+├── README.md
+└── gridpulse_final.zip
 ```
 
-Laptop A is intended to provide the authoritative electrical simulation state. The backend exposes API endpoints and WebSocket telemetry, while Laptop B consumes the available data and sends supported control commands through the backend.
+Clone and extract the archive:
 
-## Technology Stack
+```bash
+git clone https://github.com/slayer5471/GRIDPULSE.git
+cd GRIDPULSE
+unzip gridpulse_final.zip -d extracted
+find extracted -maxdepth 4 -type f
+```
 
-### Frontend
-- React
-- TypeScript
-- Vite
-- HTML and CSS
-- Recharts
-- React Leaflet and Leaflet
-
-### Backend
-- Python
-- FastAPI
-- Uvicorn
-- REST APIs
-- WebSockets
-
-### Simulation and Analysis
-- Custom electrical network modeling
-- Pandapower integration
-- OpenDSS integration
-- Optional simulation adapters for additional tools
-
-### Additional Components
-- Solarex solar estimation interface
-- GRIDPULSE AI assistant interface
-- Engineering analytics and visualization
-- Battery energy storage and power-flow representations
-
-The availability and operational depth of individual integrations depend on the configured environment and implementation.
-
-## Project Structure
+The expected source layout described by the project is:
 
 ```text
 GRIDPULSE/
 ├── laptop-a/
-│   └── Electrical Circuit Editor
 ├── laptop-b/
-│   └── Engineering Control Center
 ├── backend/
 │   ├── main.py
 │   ├── engine.py
-│   ├── high_fidelity.py
 │   ├── simulation/
 │   └── requirements.txt
-├── legacy-combined-frontend/
 ├── run_backend.sh
 ├── run_backend.ps1
 ├── package.json
 ├── LAPTOP_A_README.md
-├── LAPTOP_B_README.md
-└── README.md
+└── LAPTOP_B_README.md
 ```
 
-The `legacy-combined-frontend` directory contains an earlier frontend version and is not used by the current launch commands.
+Treat this as a target/expected layout until it has been compared with the archive. Publishing the actual directories directly in Git would make the project much easier to inspect, test and contribute to.
 
-## Getting Started
+## Local setup
 
-### Prerequisites
-
-Install the following tools:
-
-- Node.js and npm
-- Python 3.10 or a compatible version supported by the dependencies
-- pip
-
-### 1. Install Frontend Dependencies
-
-From the project root:
+After extraction, move into the directory containing the relevant `package.json` and install the frontend dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Start Laptop A
+The documented launch commands are:
 
 ```bash
 npm run dev:laptop-a
-```
-
-Open:
-
-`http://localhost:3001`
-
-This launches the electrical circuit editor.
-
-### 3. Start Laptop B
-
-In another terminal, from the project root:
-
-```bash
 npm run dev
 ```
 
-Open:
+The intended development URLs are:
 
-`http://localhost:3002`
+- Circuit editor: `http://localhost:3001`
+- Engineering control center: `http://localhost:3002`
 
-This launches the engineering control center, Solarex, and the GRIDPULSE AI interface.
+In a separate terminal, install backend dependencies in the directory containing `requirements.txt` and start the API using the supplied platform script:
 
-### 4. Start the Backend
-
-On Linux or macOS:
-
+**Linux / macOS**
 ```bash
 ./run_backend.sh
 ```
 
-On Windows PowerShell:
-
+**Windows PowerShell**
 ```powershell
 .\run_backend.ps1
 ```
 
-The backend is intended to run on port `8000`. Its API documentation can be accessed at:
+The documented backend port is `8000`; the API documentation is expected at `http://localhost:8000/docs`. Verify the commands and paths against the extracted archive before treating them as a reproducible setup.
 
-`http://localhost:8000/docs`
+## Two-computer demonstration
 
-If running the backend manually, follow the setup instructions in `backend/README.md`.
+The intended layout is:
 
-## Two-Computer Setup
+- Machine A runs the circuit editor and the backend/simulation service.
+- Machine B runs the engineering dashboard.
+- The dashboard's API and WebSocket URLs point to the reachable LAN address of Machine A.
 
-GRIDPULSE is structured to support a configuration in which Laptop A hosts the electrical simulation and backend, while Laptop B hosts the monitoring interface.
-
-Configure the environment file for Laptop B using `laptop-b/.env.example` as a reference. Set the API and WebSocket URLs to the backend machine's reachable LAN address.
-
-For example:
+Use the archive's `.env.example` if one is provided. The original documentation describes:
 
 ```text
 VITE_API_URL=http://<BACKEND-LAN-IP>:8000
 VITE_WS_URL=ws://<BACKEND-LAN-IP>:8000/ws/telemetry
 ```
 
-Replace `<BACKEND-LAN-IP>` with the appropriate address of the machine running the backend. Both computers must be able to communicate over the network, and the required ports must be accessible.
+Replace the placeholder with the backend machine's LAN address. Only expose the ports required for the demonstration, and do not expose an unauthenticated control API to an untrusted network.
 
-## Testing and Build
+## Validation and safety
 
-Run the backend regression tests using:
+Electrical simulation results must be validated against appropriate engineering models, reference cases and known expected values. A visual circuit editor or a moving dashboard is not proof of correct electrical calculations.
 
-```bash
-PYTHONPATH=backend pytest -q backend
-```
+Before making any real-world claim:
 
-Build Laptop A:
+- Identify which components and equations are implemented.
+- Add reference test circuits with expected numerical results.
+- Test power balance, units, boundary cases and invalid topologies.
+- Document the simulation solver and its limitations.
+- Separate simulated telemetry from measurements collected from physical equipment.
+- Do not connect the prototype to real switching, protection or grid-control equipment.
+- Require qualified engineering review and safety controls before any hardware integration.
 
-```bash
-npm run build:laptop-a
-```
+This project is for academic demonstration and exploration. It is not a certified grid monitoring, protection or control product.
 
-Build Laptop B:
+## Recommended improvements
 
-```bash
-npm run build:laptop-b
-```
+1. Publish the real source directories instead of an archive-only repository.
+2. Add screenshots of the circuit editor, monitoring dashboard and a completed simulation.
+3. Include a sample network with known expected results and a reproducible run log.
+4. Add unit and integration tests for simulation calculations and API/WebSocket messaging.
+5. Label every interface feature as implemented, partial or planned.
+6. Document the AI assistant's actual model, data sources and safeguards.
+7. Add a clear team/contributor section and project license.
 
-These commands support testing and building the project; successful execution and feature correctness should be verified in the target environment.
+## License
 
-## Current Scope and Limitations
-
-GRIDPULSE is being presented to demonstrate our team's concept, proposed architecture, and planned implementation of a software-based smart grid monitoring platform.
-
-The repository contains frontend applications and backend simulation components, but it should not be interpreted as proof of a fully validated electrical digital twin or production-ready grid control system.
-
-In particular:
-
-- Simulation results require validation against appropriate electrical engineering models and reference data.
-- Hardware integration and real transformer control are outside the scope of this conceptual demonstration unless separately implemented and validated.
-- Forecasting, AI assistance, and advanced engineering analytics depend on the underlying data and implemented models.
-- Real-world protection, switching, and grid control require appropriate safeguards, testing, and qualified engineering oversight.
-
-## Future Development
-
-Potential future work includes:
-
-- Improving electrical simulation fidelity and validation.
-- Integrating reliable telemetry with the engineering dashboard.
-- Expanding transformer condition monitoring.
-- Developing and evaluating forecasting models.
-- Refining battery dispatch and energy management strategies.
-- Improving anomaly detection and alarm handling.
-- Exploring safe integration with real electrical equipment in a controlled environment.
-
-## Intended Use
-
-GRIDPULSE is intended for academic demonstration, concept development, engineering exploration, and future research planning. It is not intended to replace certified grid monitoring, protection, or control systems.
-
-## Conclusion
-
-GRIDPULSE represents our team's vision of combining electrical network simulation, transformer monitoring, energy storage, and intelligent software into a unified engineering platform.
-
-This repository provides an initial representation of that vision, allowing others to understand our proposed architecture, planned features, and intended development direction.
-
-It is a demonstration of our plan rather than a claim that every proposed capability has already been implemented or validated in real-world operating conditions.
+No repository-level license is currently present. Add an explicit license before allowing others to reuse or redistribute the project.
